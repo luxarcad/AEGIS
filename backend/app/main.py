@@ -8,6 +8,10 @@ from app.core.logging import (
     configure_logging
 )
 
+from backend.app.api.oracle_routes import (
+    router as oracle_router
+)
+
 
 configure_logging()
 
@@ -35,7 +39,7 @@ def root():
 
         "version": settings.app_version,
 
-        "codename": "GENESIS",
+        "codename": "AWAKENING",
 
         "status": "online",
 
@@ -43,3 +47,5 @@ def root():
 
         "documentation": "/docs"
     }
+
+app.include_router(oracle_router)
